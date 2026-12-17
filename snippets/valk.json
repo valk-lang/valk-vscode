@@ -55,6 +55,23 @@
         ],
         "description": "Struct declaration"
     },
+    "Local Struct": {
+        "prefix": "lstruct",
+        "body": [
+            "local struct ${1:Name} {",
+            "\t${2:data}: local &[u8]",
+            "\t$0",
+            "}"
+        ],
+        "description": "Non-escaping local struct holding local borrows"
+    },
+    "Arrow Closure": {
+        "prefix": "fn=>",
+        "body": [
+            "fn(${1:x}) => ${0}"
+        ],
+        "description": "Single-expression arrow closure"
+    },
     "Interface": {
         "prefix": "interface",
         "body": [
@@ -213,9 +230,25 @@
     "Weak Reference": {
         "prefix": "weak",
         "body": [
-            "Weak[${1:T}].new(${2:value})"
+            "Weak.new(${1:value})"
         ],
         "description": "Create a weak GC reference"
+    },
+    "RwLock": {
+        "prefix": "rwlock",
+        "body": [
+            "RwLock.new(${1:value})"
+        ],
+        "description": "Create a reader-writer lock"
+    },
+    "Lock Mut": {
+        "prefix": "lockmut",
+        "body": [
+            "lock mut ${1:value} as ${2:v} {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Acquire an exclusive mutable lock"
     },
     "Atomic Compare-and-Swap": {
         "prefix": "cas",

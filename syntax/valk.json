@@ -261,7 +261,7 @@
                     "name": "support.type.primitive.valk"
                 },
                 {
-                    "match": "\\b(SELF|String|Array|Map|HashMap|FlatMap|HashSet|BTreeMap|BTreeSet|BTreeRange|BTreeSetRange|Deque|Heap|ByteBuffer|ByteReader|Arena|ArenaView|Link|Lock|Weak|Fd|GenericError|SystemError|IterError|InitError|LookupError|SyntaxError)\\b",
+                    "match": "\\b(SELF|String|Array|Map|HashMap|FlatMap|HashSet|BTreeMap|BTreeSet|BTreeRange|BTreeSetRange|Deque|Heap|ByteBuffer|ByteReader|Arena|ArenaView|Link|Lock|RwLock|Weak|Fd|Bencher|GenericError|SystemError|IterError|InitError|LookupError|SyntaxError|FormatError)\\b",
                     "name": "support.type.valk"
                 },
                 {

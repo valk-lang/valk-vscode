@@ -375,6 +375,37 @@ fn walk(items: Array[int], pairs: Array[(int, int)]) {
     assertScope(tokens, '\\{', 'invalid.illegal.unrecognized-string-escape.valk');
 });
 
+test('Valk 0.10 and 0.11 syntax: local struct, RwLock, FormatError, arrow closures, is .variant, shorthands', async () => {
+    const tokens = await tokenize(`
+local struct SliceView {
+    bytes: local &[u8]
+}
+fn demo(shared: atomic RwLock[int], items: Array[int], err: FormatError) int {
+    lock mut shared as val {
+        val += 1
+    }
+    let doubled = items.map(fn(x) => x * 2)
+    let is_bad = err is .invalid
+    let b: ?Bencher = null
+    if b != null : return doubled.length.to(int)
+    return match err {
+        .invalid => 0
+        default => 1
+    }
+}
+`);
+    assertScope(tokens, 'local', 'keyword.other.valk', (t) => t.line === 1);
+    assertScope(tokens, 'struct', 'keyword.other.valk', (t) => t.line === 1);
+    assertScope(tokens, 'RwLock', 'support.type.valk');
+    assertScope(tokens, 'FormatError', 'support.type.valk');
+    assertScope(tokens, 'Bencher', 'support.type.valk');
+    assertScope(tokens, 'lock', 'keyword.control.valk', (t) => t.line === 5);
+    assertScope(tokens, 'mut', 'keyword.other.valk', (t) => t.line === 5);
+    assertScope(tokens, '=>', 'keyword.operator.valk', (t) => t.line === 8);
+    assertScope(tokens, 'is', 'keyword.other.valk', (t) => t.line === 9);
+    assertScope(tokens, 'match', 'keyword.control.valk', (t) => t.line === 12);
+});
+
 test('snippets/valk.json and language-config.json are valid', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
     const snippets = JSON.parse(fs.readFileSync(path.join(ROOT, 'snippets/valk.json'), 'utf8'));
@@ -390,7 +421,7 @@ test('snippets/valk.json and language-config.json are valid', () => {
         assert.ok(!/\berror_is\s*\(/.test(joined), `Snippet "${name}" uses removed 'error_is(...)' builtin`);
         assert.ok(!/\$clone\b/.test(joined), `Snippet "${name}" uses removed '$clone' syntax`);
     }
-    for (const required of ['error', 'union', 'bench', 'synctest', 'tag', 'btag', 'weak', 'cas', 'loopprops', 'eachref', 'eachmut']) {
+    for (const required of ['error', 'union', 'bench', 'synctest', 'tag', 'btag', 'weak', 'rwlock', 'lockmut', 'lstruct', 'fn=>', 'cas', 'loopprops', 'eachref', 'eachmut']) {
         assert.ok(
             Object.values(snippets).some((s) => s.prefix === required),
             `Missing snippet with prefix "${required}"`
